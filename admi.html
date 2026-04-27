@@ -1,0 +1,20 @@
+<h1>Bem-vindo, Admin!</h1>
+<p>Login realizado com sucesso.</p>
+
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+    provider = "mongodb"
+    url = env("DATABASE_URL")
+}
+
+
+model User { 
+  id    String  @id @default(auto()) @map("_id") @db.ObjectId
+  email String  @unique
+  password  Int
+} 
